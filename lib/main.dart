@@ -27,7 +27,7 @@ int? hourlyRate(int? code) {
     case 1:
       return 7000;
     case 2:
-      return 120000; // Check this rate against the brief.
+      return 12000; // Check this rate against the brief.
     default:
       return null;
   }
@@ -80,7 +80,7 @@ void main() {
         continue;
       }
       var hours = int.tryParse(read('Hours: '));
-      while (hours == null || hours < 1) {
+      while (hours == null || hours < 1 || hours > 8) {
         hours = int.tryParse(read('Enter a whole number from 1 to 8: '));
       }
       bikeCount++;
@@ -103,7 +103,7 @@ void main() {
       grossRentals += gross;
       discounts += discount;
       serviceCharges += service;
-      collections += gross;
+      collections += payable;
       if (payable > highest) highest = payable;
 
       print('\nBooking $bookings | $customer');
